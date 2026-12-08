@@ -82,7 +82,7 @@
 <label for="ubicacion">Ciudad y estado del servicio</label><input id="ubicacion" class="field" name="ubicacion" required>
 <label for="fecha">Fecha requerida (opcional)</label><input id="fecha" class="field" name="fecha" type="date">
 <label for="servicio">Servicio de interés</label>
-        <input id="servicio" class="field" name="servicio" list="lista-servicios" autocomplete="off" placeholder="Selecciona o escribe el servicio">
+        <input id="servicio" class="field" name="servicio" list="lista-servicios" autocomplete="off" maxlength="120" aria-describedby="servicio-ayuda" placeholder="Selecciona o escribe el servicio">
         <datalist id="lista-servicios">
           <option value="Ultrasonido industrial (UT)"></option>
           <option value="Medición de espesores por ultrasonido"></option>
@@ -92,10 +92,15 @@
           <option value="Radiografía industrial (RT)"></option>
           <option value="Inspección de equipos de izaje"></option>
           <option value="Inspección de recipientes a presión"></option>
+          <option value="Inspección de rodillos industriales"></option>
+          <option value="Pruebas no destructivas para mantenimiento"></option>
+          <option value="Requiero asesoría técnica"></option>
         </datalist>
+        <p id="servicio-ayuda" class="muted">Puedes cambiar el servicio o escribir una combinación de ensayos.</p>
+        <p><button type="button" id="asesoria-tecnica" class="btn--ghost btn">No sé qué ensayo necesito</button></p>
 
-        <label for="mensaje">Mensaje</label>
-        <textarea id="mensaje" class="field" name="mensaje" rows="5" required></textarea>
+        <label for="mensaje">Describe el equipo o proyecto que necesitas inspeccionar</label>
+        <textarea id="mensaje" class="field" name="mensaje" rows="5" placeholder="Tipo de equipo, material, cantidad de piezas o puntos, requisitos de inspección..." required></textarea>
 
         <p class="muted">Enviaremos los detalles de tu solicitud a nuestro equipo comercial. Si prefieres hablar de inmediato, utiliza el botón de WhatsApp.</p>
 <button class="btn" type="submit">Enviar solicitud a ventas</button>
