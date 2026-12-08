@@ -1,1 +1,21 @@
-/* Grupo BERLAP: preselección del servicio desde las páginas de inspección.\n   El envío se realiza mediante POST nativo y Netlify Forms; no redirigir a WhatsApp. */\n(function () {\n  'use strict';\n  const form = document.getElementById('cotizacion');\n  if (!form) return;\n  const selected = new URLSearchParams(window.location.search).get('servicio');\n  const serviceInput = form.querySelector('[name="servicio"]');\n  if (selected && serviceInput && !serviceInput.value) {\n    serviceInput.value = selected.slice(0, 120);\n  }\n})();\n
+/* Grupo BERLAP: preselección editable del servicio y asesoría técnica.
+   El envío permanece como POST nativo a Netlify Forms. */
+(function () {
+  'use strict';
+  const form = document.getElementById('cotizacion');
+  if (!form) return;
+  const serviceInput = form.querySelector('[name="servicio"]');
+  if (!serviceInput) return;
+  const selected = new URLSearchParams(window.location.search).get('servicio');
+  const options = Array.from(document.querySelectorAll('#lista-servicios option'), option => option.value);
+  if (selected && options.includes(selected) && !serviceInput.value) {
+    serviceInput.value = selected;
+  }
+  const advice = document.getElementById('asesoria-tecnica');
+  if (advice) advice.addEventListener('click', function () {
+    serviceInput.value = 'Requiero asesoría técnica';
+    serviceInput.dispatchEvent(new Event('input', { bubbles: true }));
+    const message = form.querySelector('[name="mensaje"]');
+    if (message) message.focus();
+  });
+})();
